@@ -27,10 +27,10 @@ enum class LedIndex : size_t
 
 enum class TestStep : uint8_t
 {
-    Green,
+    Red,
     Yellow,
     Blue,
-    Red,
+    Green,
     AllOn,
     AllOff
 };
@@ -68,7 +68,7 @@ KSJ::DigitalOutputBank ledBank(
 );
 
 TestStep currentStep =
-    TestStep::Green;
+    TestStep::Red;
 
 uint32_t previousStepMs = 0;
 
@@ -78,8 +78,8 @@ const char* stepName(
 {
     switch (step)
     {
-        case TestStep::Green:
-            return "GREEN";
+        case TestStep::Red:
+            return "RED";
 
         case TestStep::Yellow:
             return "YELLOW";
@@ -87,8 +87,8 @@ const char* stepName(
         case TestStep::Blue:
             return "BLUE";
 
-        case TestStep::Red:
-            return "RED";
+        case TestStep::Green:
+            return "GREEN";
 
         case TestStep::AllOn:
             return "ALL ON";
@@ -107,11 +107,11 @@ void printBankState()
         "------------------------"
     );
 
-    Serial.print("GREEN:  ");
+    Serial.print("RED:    ");
     Serial.println(
         ledBank.isOn(
             static_cast<size_t>(
-                LedIndex::Green
+                LedIndex::Red
             )
         )
             ? "ON"
@@ -140,11 +140,11 @@ void printBankState()
             : "OFF"
     );
 
-    Serial.print("RED:    ");
+    Serial.print("GREEN:  ");
     Serial.println(
         ledBank.isOn(
             static_cast<size_t>(
-                LedIndex::Red
+                LedIndex::Green
             )
         )
             ? "ON"
@@ -164,11 +164,11 @@ void applyStep(
 
     switch (step)
     {
-        case TestStep::Green:
+        case TestStep::Red:
         {
             ledBank.on(
                 static_cast<size_t>(
-                    LedIndex::Green
+                    LedIndex::Red
                 )
             );
 
@@ -197,11 +197,11 @@ void applyStep(
             break;
         }
 
-        case TestStep::Red:
+        case TestStep::Green:
         {
             ledBank.on(
                 static_cast<size_t>(
-                    LedIndex::Red
+                    LedIndex::Green
                 )
             );
 
@@ -236,7 +236,7 @@ void advanceStep()
 {
     switch (currentStep)
     {
-        case TestStep::Green:
+        case TestStep::Red:
             currentStep =
                 TestStep::Yellow;
             break;
@@ -248,10 +248,10 @@ void advanceStep()
 
         case TestStep::Blue:
             currentStep =
-                TestStep::Red;
+                TestStep::Green;
             break;
 
-        case TestStep::Red:
+        case TestStep::Green:
             currentStep =
                 TestStep::AllOn;
             break;
@@ -264,7 +264,7 @@ void advanceStep()
         case TestStep::AllOff:
         default:
             currentStep =
-                TestStep::Green;
+                TestStep::Red;
             break;
     }
 }
