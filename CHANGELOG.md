@@ -2,6 +2,36 @@
 
 All notable changes to KSJ_Output are documented here.
 
+## 0.3.0
+
+### Added
+
+* Added `AddressableStrip`
+* Added `LedColor`
+* Added WS2812 and NeoPixel-compatible strip support
+* Added RGB and RGBW color representation
+* Added per-pixel color control
+* Added whole-strip color filling
+* Added partial-strip color filling
+* Added global brightness control
+* Added buffered updates through `show()`
+* Added access to the underlying Adafruit NeoPixel implementation
+* Added `Basic_Addressable_Strip` example
+
+### Verified
+
+* Nine-pixel addressable strip initialization
+* Whole-strip red output
+* Whole-strip yellow output
+* Whole-strip blue output
+* Whole-strip green output
+* Whole-strip white output
+* Independent per-pixel colors
+* Whole-strip shutdown
+* Serial output matched physical strip behavior
+* Existing `Basic_LED_Bank` example still builds
+* Existing `Basic_Digital_Output` example still builds
+
 ## 0.2.0
 
 ### Added
@@ -18,10 +48,10 @@ All notable changes to KSJ_Output are documented here.
 
 ### Verified
 
-* Individual green LED activation
+* Individual red LED activation
 * Individual yellow LED activation
 * Individual blue LED activation
-* Individual red LED activation
+* Individual green LED activation
 * Whole-bank activation
 * Whole-bank shutdown
 * Existing `Basic_Digital_Output` compatibility
