@@ -36,8 +36,6 @@
     "headers": [
         "IOutputDevice.h",
         "KSJ_DigitalOutput.h",
-        "KSJ_DigitalOutputBank.h",
-        "KSJ_AddressableStrip.h",
-        "LedColor.h"
+        "KSJ_DigitalOutputBank.h"
     ]
 }
