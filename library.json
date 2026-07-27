@@ -1,13 +1,16 @@
 {
     "name": "KSJ_Output",
-    "version": "0.1.0",
-    "description": "Reusable digital output abstractions for Arduino-compatible embedded systems.",
+    "version": "0.2.0",
+    "description": "Reusable digital and addressable output abstractions for Arduino-compatible embedded systems.",
     "keywords": [
         "output",
         "gpio",
         "led",
         "relay",
         "mosfet",
+        "neopixel",
+        "ws2812",
+        "rgb",
         "esp32",
         "arduino"
     ],
@@ -27,8 +30,14 @@
         "espressif32",
         "espressif8266"
     ],
+    "dependencies": {
+        "adafruit/Adafruit NeoPixel": "^1.15.5"
+    },
     "headers": [
         "IOutputDevice.h",
-        "KSJ_DigitalOutput.h"
+        "KSJ_DigitalOutput.h",
+        "KSJ_DigitalOutputBank.h",
+        "KSJ_AddressableStrip.h",
+        "LedColor.h"
     ]
 }
